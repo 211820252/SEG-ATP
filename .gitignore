@@ -23,8 +23,13 @@ eval/results/
 eval/tasks.yaml
 eval/src/model/model_config.json
 
-# HF upload script (contains token)
+# Real README (exclude from anonymous repo)
+README_public.md
+
+# HF upload scripts (contain token)
 data_preparation/upload_models_to_hf.py
+data_preparation/upload_hf_readme.py
+data_preparation/hf_modelcard.md
 
 # Lean
 .lake/

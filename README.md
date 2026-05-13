@@ -1,17 +1,16 @@
 # SEG-ATP: Segment-Level Learning for LLM-Based Theorem Proving
 
-<p align="center">
-    <a href="https://arxiv.org/abs/2605.11905"><img alt="paper" src="https://img.shields.io/badge/Paper-arXiv-B31B1B?logo=arxiv"></a>
-    <a href="https://huggingface.co/475vdvbcfjdn/SEG-ATP"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffc107?color=ffc107&logoColor=white"/></a>
-</p>
-
 This repository contains the implementation of our paper:
 
 ***Rethinking Supervision Granularity: Segment-Level Learning for LLM-Based Theorem Proving***
 
+<p align="center">
+    <a href="https://huggingface.co/475vdvbcfjdn/SEG-ATP"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffc107?color=ffc107&logoColor=white"/></a>
+</p>
+
 ---
 
-## 📁 Directory Structure
+## Directory Structure
 
 ```text
 SEG-ATP/
@@ -36,7 +35,7 @@ SEG-ATP/
 
 ---
 
-## ⚙️ Setup
+## Setup
 
 ### 1. Prerequisites
 
@@ -52,7 +51,7 @@ pip install -r requirements.txt
 
 ---
 
-## 📊 Data Preparation
+## Data Preparation
 
 Run the pipeline in order:
 
@@ -86,7 +85,7 @@ Training uses [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory). Each sa
 
 ---
 
-## 🧪 Evaluation
+## Evaluation
 
 Our evaluation code builds on [LeanDojo](https://leandojo.org), upon which the SEG-ATP search framework is built.
 
@@ -97,25 +96,3 @@ python start.py --config tasks.yaml
 ```
 
 Available search algorithms: `best_first`, `seg_best_first`, `goal_rollout_best_first`, `wholeproof`.
-
----
-
-## 🙋 Contributing & Issues
-
-We welcome issues, feature requests, and feedback from the community. Please feel free to [open an issue](https://github.com/NJUDeepEngine/SEG-ATP/issues) if you encounter any problems or have suggestions!
-
----
-
-## 📚 Citation
-
-```bibtex
-@misc{xu2026rethinkingsupervisiongranularitysegmentlevel,
-      title={Rethinking Supervision Granularity: Segment-Level Learning for LLM-Based Theorem Proving}, 
-      author={Shuo Xu and Jiakun Zhang and Junyu Lai and Chun Cao and Jingwei Xu},
-      year={2026},
-      eprint={2605.11905},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2605.11905}, 
-}
-```
