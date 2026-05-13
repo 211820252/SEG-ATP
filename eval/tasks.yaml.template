@@ -1,0 +1,87 @@
+# SEG-ATP Evaluation Configuration
+# Copy this file to tasks.yaml and edit the paths for your setup.
+#
+# Available algorithms:
+#   best_first                     Step-level best-first search
+#   seg_best_first                 Segment-level best-first search
+#   goal_rollout_best_first        Step-level with goal-rollout
+#   wholeproof                     Whole-proof generation (multi-round sampling)
+#   internlm_bfs                   InternLM-style BFS
+#   internlm_goal_rollout_best_first  InternLM-style with goal-rollout
+
+tasks:
+  - name: "task1"
+
+    # --- Model server ---
+    server:
+      devices: "0,1"               # GPU device IDs visible to vLLM
+      model_type: "one_step"       # one_step
+      model_path: "/path/to/model"
+      host: "0.0.0.0"
+      port: 8007
+      log_level: "info"            # debug | info | warning | error
+      enable_async: true
+      ray_temp_dir: "/path/to/ray_cache"
+
+    # --- Evaluation ---
+    eval:
+      - name: "eval1"
+
+        cnt: 5                     # Number of evaluation runs
+        lean_repo_path: "/path/to/lean_repo"
+        lean_file_paths:            # Lean files relative to lean_repo_path
+          - "MiniF2F/Test.lean"
+
+        pass_k: 1                  # pass@k for evaluation
+        num_provers_per_gpu: 8     # Parallel prover instances per GPU
+        algorithm: "best_first"    # See list at top of file
+        search_timeout: 1800       # Timeout per theorem (seconds)
+
+        search_kwargs:
+          # -- best_first / seg_best_first --
+          max_expansions: 600
+          beam_size: 8
+
+          # -- goal_rollout_best_first --
+          # max_expansions: 600
+          # beam_size: 8
+          # rollout_max_steps: 3
+
+          # -- internlm_bfs --
+          # max_expansions: 600
+          # beam_size: 8
+          # internlm_temperature: 1.1
+          # internlm_max_tokens: 128
+          # internlm_stop:
+          #   - "<|im_end|>"
+          # internlm_top_k: -1
+          # internlm_top_p: 1.0
+          # internlm_repetition_penalty: 1.0
+
+          # -- internlm_goal_rollout_best_first --
+          # max_expansions: 600
+          # beam_size: 8
+          # rollout_max_steps: 3
+          # internlm_temperature: 1.1
+          # internlm_max_tokens: 128
+          # internlm_stop:
+          #   - "<|im_end|>"
+          # internlm_top_k: -1
+          # internlm_top_p: 1.0
+          # internlm_repetition_penalty: 1.0
+
+          # -- wholeproof --
+          # num_rounds: 1
+          # samples_per_round: 8
+          # max_token_budget: 4096
+
+        leandojo_kwargs:
+          leandojo_tactic_timeout: 30      # Timeout per tactic (seconds)
+          leandojo_num_threads: 1
+          leandojo_memory_limit_gb: 32     # Memory limit per Dojo instance (GB)
+
+        output_dir: "/path/to/results"
+        ray_temp_dir: "/path/to/ray_cache"
+
+        save_tree: true            # Save the search tree for each theorem
+        visualize_tree: false      # todo: not yet implemented
