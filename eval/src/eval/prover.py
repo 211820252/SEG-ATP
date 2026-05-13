@@ -349,9 +349,9 @@ class Prover(ABC):
         self.num_expansions = 0
 
     def debug(self, msg: str) -> None:
-        if not os.path.exists("/data0/zjk/ATP/DoBeVi/log/"):
-            os.makedirs("/data0/zjk/ATP/DoBeVi/log/")
-        with open(f"/data0/zjk/ATP/DoBeVi/log/{self.prover_id}_debug.log", "a") as f:
+        if not os.path.exists("./log/"):
+            os.makedirs("./log/")
+        with open(f"./log/{self.prover_id}_debug.log", "a") as f:
             f.write(msg + "\n")
 
 @ray.remote
@@ -479,13 +479,13 @@ class ProverScheduler:
         save_tree: bool = False,
         visualize_tree: bool = False,
     ) -> List[Dict]:
-        if os.path.exists("/data0/xs/LLM-ATP/dataset/miniF2F-lean4/MiniF2F/temp_files"):
-            os.system("rm -rf /data0/xs/LLM-ATP/dataset/miniF2F-lean4/MiniF2F/temp_files/*")
-            print("🧹 Cleared temporary files in /data0/xs/LLM-ATP/dataset/miniF2F-lean4/MiniF2F/temp_files/")
+        if os.path.exists("./temp_files"):
+            os.system("rm -rf ./temp_files/*")
+            print("🧹 Cleared temporary files in ./temp_files/")
 
-        # if os.path.exists("/home/xs/atp/FineLeanCorpus-lean/FineLeanCorpusLean/temp_files"):
-        #     os.system("rm -rf /home/xs/atp/FineLeanCorpus-lean/FineLeanCorpusLean/temp_files/*")
-        #     print("🧹 Cleared temporary files in /home/xs/atp/miniF2F-lean4/MiniF2F/miniF2F-lean4/temp_files/")
+        # if os.path.exists("./temp_files"):
+        #     os.system("rm -rf ./temp_files/*")
+        #     print("🧹 Cleared temporary files in ./temp_files/")
 
         results = []
         input_queue = Queue()
